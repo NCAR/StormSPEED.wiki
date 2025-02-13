@@ -20,7 +20,7 @@ git checkout stormspeed
 # Create a case
 ```
 cd cime/scripts
-./create_newcase --case /path_to_your_test_dir --mach derecho --compset FKESSLER --res ne16_g37 --compiler intel --driver mct --queue main --run-unsupported
+./create_newcase --case /path_to_your_test_dir --mach derecho --compset FKESSLER --res ne30_ne30_mg17 --compiler intel --driver mct --queue main --run-unsupported
 ```
 
 # Configure the case with customized options
@@ -34,7 +34,7 @@ cd /path_to_your_test_dir
 ./xmlchange BFBFLAG=TRUE
 ./case.setup
 ```
-# Make User Changes to the namelists or use xmlchange to update the case environment variables
+# Make user changes to the namelists
 Example: Change CAM namelist to interpolate history output to a lat/lon format to make visualization easier
 
 ```
@@ -43,11 +43,6 @@ cat >> user_nl_cam << EOF
  interpolate_nlat = 96
  interpolate_nlon = 144
 EOF
-```
-
-Or Change the run length using xmlchange
-```
-./xmlchange STOP_OPTION=ndays,STOP_N=13,RESUBMIT=0
 ```
 # Build the case
 ```
