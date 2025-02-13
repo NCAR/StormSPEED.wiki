@@ -34,7 +34,21 @@ cd /path_to_your_test_dir
 ./xmlchange BFBFLAG=TRUE
 ./case.setup
 ```
+# Make User Changes to the namelists or use xmlchange to update the case environment variables
+Example: Change CAM namelist to interpolate history output to a lat/lon format to make visualization easier
 
+```
+cat >> user_nl_cam << EOF
+ interpolate_output = .true.
+ interpolate_nlat = 96
+ interpolate_nlon = 144
+EOF
+```
+
+Or Change the run length using xmlchange
+```
+./xmlchange STOP_OPTION=ndays,STOP_N=13,RESUBMIT=0
+```
 # Build the case
 ```
 ./case.build
