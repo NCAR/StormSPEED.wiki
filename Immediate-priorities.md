@@ -8,5 +8,6 @@
 * pg2 (John and Peter)
 * MCT->NUOPC (merge everything up; John)
 * E3SM NH code brought in as external. (Jian)
+> question for Mark: can we check out only the parts we need and not all of E3SM?
 * Continue port of theta-l_kokkos target (John)
 > * Can configure & build - Starting validation
