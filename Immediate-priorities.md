@@ -11,3 +11,7 @@
 > question for Mark: can we check out only the parts we need and not all of E3SM?
 * Continue port of theta-l_kokkos target (John)
 > * Can configure & build - Starting validation
+
+Namelist defaults E3SM:
+
+https://acme-climate.atlassian.net/wiki/spaces/DOC/pages/1044644202/EAM+s+HOMME+dycore
