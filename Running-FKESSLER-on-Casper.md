@@ -1,14 +1,14 @@
 Here are the detailed steps to create, configure, build and run the FKESSLER case on Casper's HTC CPU node (62 CPU cores per node), using the intel compiler.
 
-# Clone the StormSPEED github repo on Derehoc
+# Clone the StormSPEED github repo on Casper
 ```
 cd /glade/derecho/scratch/$USER
 git clone git@github.com:NCAR/StormSPEED.git
 cd StormSPEED
 ```
-# Check out the stormspeed branch (TO BE UPDATED BEFORE DCMIP workshop)
+# Check out the stormspeed development branch (TO BE UPDATED BEFORE DCMIP workshop)
 ```
-git checkout sparse_checkout_nhse
+git checkout stormspeed_tagupdate
 ```
 # Check out the individual components
 ```
@@ -31,7 +31,6 @@ cd /path_to_your_test_dir
 ./xmlchange PROJECT=YOUR_PROJECT_ACCOUNT
 ./xmlchange JOB_WALLCLOCK_TIME=00:30:00
 ./xmlchange DOUT_S='FALSE'
-./xmlchange BFBFLAG=TRUE
 ./xmlchange JOB_QUEUE='workshop'
 ./case.setup
 ```
