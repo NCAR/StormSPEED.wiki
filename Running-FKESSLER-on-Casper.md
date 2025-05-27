@@ -25,6 +25,7 @@ cd cime/scripts
 * remember to replace `YOUR_PROJECT_ACCOUNT` with your actual project allocation on Casper.
 * the line `./xmlchange JOB_QUEUE='workshop'` is only needed for the DCMIP workshop.
 * change `NTASKS=62` to `NTASKS=124` if you want to use two new HTC compute nodes on Casper.
+* change `CAM_TARGET` to `cam`, `theta-l` or `theta-l_kokkos` to test different dycores.
 ```
 cd /path_to_your_test_dir
 ./xmlchange NTASKS=62
