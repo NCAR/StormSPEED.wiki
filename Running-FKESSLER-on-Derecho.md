@@ -24,6 +24,7 @@ cd cime/scripts
 ```
 
 # Configure the case with customized options
+* change `CAM_TARGET` to `cam`, `theta-l` or `theta-l_kokkos` to test different dycores.
 ```
 cd /path_to_your_test_dir
 ./xmlchange CAM_TARGET=theta-l
