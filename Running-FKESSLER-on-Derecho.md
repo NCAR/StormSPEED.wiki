@@ -14,13 +14,13 @@ git checkout stormspeed
 
 # Check out the individual components
 ```
-./manage_externals/checkout_externals
+./bin/git-fleximod update
 ```
 
 # Create a case
 ```
 cd cime/scripts
-./create_newcase --case /path_to_your_test_dir --mach derecho --compset FKESSLER --res ne30_ne30_mg17 --compiler intel --driver mct --queue main --run-unsupported
+./create_newcase --case /path_to_your_test_dir --mach derecho --compset FKESSLER --res ne30_ne30_mg17 --compiler intel --queue main --run-unsupported
 ```
 
 # Configure the case with customized options
@@ -31,19 +31,20 @@ cd /path_to_your_test_dir
 ./xmlchange PROJECT=YOUR_PROJECT_ACCOUNT
 ./xmlchange JOB_WALLCLOCK_TIME=00:30:00
 ./xmlchange DOUT_S='FALSE'
-./xmlchange BFBFLAG=TRUE
 ./case.setup
 ```
+
 # Make user changes to the namelists
 Example: Change CAM namelist to interpolate history output to a lat/lon format to make visualization easier
 
 ```
 cat >> user_nl_cam << EOF
  interpolate_output = .true.
- interpolate_nlat = 96
- interpolate_nlon = 144
+ interpolate_nlat = 192
+ interpolate_nlon = 288
 EOF
 ```
+
 # Build the case
 ```
 ./case.build
