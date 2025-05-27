@@ -6,9 +6,9 @@ cd /glade/derecho/scratch/$USER
 git clone git@github.com:NCAR/StormSPEED.git
 cd StormSPEED
 ```
-# Check out the stormspeed development branch (TO BE UPDATED BEFORE DCMIP workshop)
+# Check out the stormspeed development branch
 ```
-git checkout stormspeed_tagupdate
+git checkout stormspeed
 ```
 # Check out the individual components
 ```
@@ -41,8 +41,8 @@ Example: Change CAM namelist to interpolate history output to a lat/lon format t
 ```
 cat >> user_nl_cam << EOF
  interpolate_output = .true.
- interpolate_nlat = 96
- interpolate_nlon = 144
+ interpolate_nlat = 192
+ interpolate_nlon = 288
 EOF
 ```
 # Build the case
