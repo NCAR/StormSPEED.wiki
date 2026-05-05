@@ -3,7 +3,7 @@ Here are the detailed steps to create, configure, build and run the FKESSLER cas
 # Clone the StormSPEED github repo on Casper
 ```
 cd /glade/derecho/scratch/$USER
-git clone git@github.com:NCAR/StormSPEED.git
+git clone https://github.com/NCAR/StormSPEED.git
 cd StormSPEED
 ```
 # Check out the stormspeed development branch
