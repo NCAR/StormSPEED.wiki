@@ -7,7 +7,7 @@ that carry StormSPEED changes until they are accepted upstream. Each fork is a t
 |---|---|---|---|---|
 | ccs_config | [jtruesdal/ccs_config_cesm](https://github.com/jtruesdal/ccs_config_cesm) | `ccs_config_nh`, tags `<upstream tag>_nh.NN` | ne1024 and other grid aliases; Izumi Intel `-heap-arrays 64`; GNU `-fallow-invalid-boz`; NAG C++ settings incl. `-std=c++17` | to be proposed |
 | CTSM | [jtruesdal/ctsm](https://github.com/jtruesdal/ctsm) | tags `<ctsm tag>_nh.NN` | ne1024np4.pg2 surface dataset default | being proposed |
-| E3SM (HOMME) | [jtruesdal/E3SM](https://github.com/jtruesdal/E3SM) | `stormspeed/homme_nag_portability`, tags `stormspeed_homme.NN` | one commit on the pinned E3SM commit: two bug fixes and NAG portability fixes | to be proposed |
+| E3SM (HOMME) | [jtruesdal/E3SM](https://github.com/jtruesdal/E3SM) | `stormspeed/homme_nag_portability`, tags `stormspeed_homme.NN` | one commit on the pinned E3SM commit: two bug fixes and NAG portability fixes | proposed: [E3SM-Project/E3SM#9154](https://github.com/E3SM-Project/E3SM/pull/9154) |
 
 ## Updating a fork
 
