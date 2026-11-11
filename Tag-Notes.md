@@ -8,6 +8,7 @@ counting across CAM updates.
 
 | Tag | Date | Summary | Answers |
 |---|---|---|---|
+| [cam6_4_219_ss.07](#cam6_4_219_ss07) | 2026-11-07 | Update to CAM cam6_4_219; Izumi theta-l tests join the gate | changed where CAM changed them |
 | [cam6_4_211_ss.06](#cam6_4_211_ss06) | 2026-11-06 | NAG Fortran support and portability fixes | unchanged |
 | [cam6_4_211_ss.05](#cam6_4_211_ss05) | 2026-11-05 | CTSM returns to upstream (ctsm5.4.057) | unchanged |
 | [cam6_4_211_ss.04](#cam6_4_211_ss04) | 2026-11-04 | Production-configuration, climate and GPU tests | unchanged |
@@ -17,6 +18,22 @@ counting across CAM updates.
 | [cam6_4_211_ss.00](#cam6_4_211_ss00) | 2026-10-27 | Starting point for StormSPEED tags | (reference) |
 
 ---
+
+## cam6_4_219_ss.07
+
+**Update to CAM cam6_4_219** · [PR #116](https://github.com/NCAR/StormSPEED/pull/116) · 2026-11-07
+
+- CAM tags `cam6_4_212` through `cam6_4_219` merged into StormSPEED (see CAM's ChangeLog). Conflicts only where
+  StormSPEED points at its ccs_config fork, now `ccs_config_cesm1.0.93_nh.06` (upstream 1.0.93 plus StormSPEED's
+  unchanged changes). `atmos_phys0_34_001` and the removal of the separate `clubb` submodule come from CAM. SENH
+  needed no changes.
+- **Izumi rejoins the regression gate**: GNU (8 tests), NAG (debug theta-l, with NAG's runtime checks) and Intel
+  (debug theta-l).
+- **Answers**: identical to CAM wherever CAM has a baseline (Derecho Intel and NVHPC, Izumi GNU and NAG).
+  Against ss.06, answers change only where CAM changed them: FHISTC and F2000climo configurations
+  (`cam6_4_219` PUMAS bug fixes, `cam6_4_213` F-compset changes). QPC6 and FKESSLER are bit-for-bit.
+- **Known**: CAM's RTTOV test cannot build on Derecho (CAM's hard-coded library path was removed by a
+  file-system reorganization; affects CAM too). Izumi testing lessons are on [[Known Issues and Troubleshooting]].
 
 ## cam6_4_211_ss.06
 

@@ -129,9 +129,14 @@ CAM's own baselines are never written by StormSPEED testing.
 1. Create a branch from the latest `ss` tag and merge the new CAM tag (`git fetch https://github.com/ESCOMP/CAM.git tag <cam tag>`, then `git merge --no-ff <cam tag>`).
 2. Expect conflicts only where StormSPEED points at its forks (`.gitmodules`, `ccs_config`). Resolve them by
    updating the fork onto the CAM tag's version first ([Update a forked external](#update-a-forked-external)).
-3. Check CAM's changes to `src/dynamics/se`: StormSPEED's `src/dynamics/senh` mirrors CAM-SE's interface, so
+3. Where CAM has adopted code that StormSPEED carried first (for example the shared-memory code, which entered CAM
+   in `cam6_4_220`), conflicts appear in those files. Check which StormSPEED commits touched each file since the
+   last CAM tag (`git log <merge-base>..stormspeed -- <file>`); if all of them have counterparts in CAM, take CAM's
+   version of the file, and resolve only the remaining hunks by hand in files with other StormSPEED changes (such
+   as `namelist_definition.xml`).
+4. Check CAM's changes to `src/dynamics/se`: StormSPEED's `src/dynamics/senh` mirrors CAM-SE's interface, so
    interface changes may need porting.
-4. Run `bin/git-fleximod update`, then the full test round: `aux_cam` against the new CAM tag's baselines and
+5. Run `bin/git-fleximod update`, then the full test round: `aux_cam` against the new CAM tag's baselines and
    `aux_cam_e3sm` against the previous `ss` tag's. Attribute any answer changes to the CAM tags merged (CAM's
    `doc/ChangeLog`).
 
